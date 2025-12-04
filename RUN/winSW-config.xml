@@ -1,0 +1,25 @@
+<service>
+  <id>GaiaNet</id>
+  <name>GaiaNet Service</name>
+  <description>Runs GaiaNet as a systemd-like service</description>
+  <executable>.\GaiaNet.exe</executable>
+  <arguments>-s server -c ".\config\net.conf"</arguments>
+  
+  <!-- Auto-restart after 5 seconds if crashed -->
+  <onfailure action="restart" delay="5 sec"/>
+  
+  <!-- Restart after 5 seconds if exited unexpectedly -->
+  <startmode>Automatic</startmode>
+  <waithint>5 sec</waithint>
+  
+  <!-- Logging -->
+  <logpath>.\logs</logpath>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold> <!-- 10MB per log file -->
+    <keepFiles>8</keepFiles> <!-- Keep last 8 logs -->
+  </log>
+
+  <workingdirectory>%BASE%</workingdirectory>
+  <user>Admin</user>
+  <group>Administrators</group>
+</service>
